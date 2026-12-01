@@ -989,3 +989,36 @@ main { max-width: 1000px; margin: 0 auto; padding: 24px; }
  .check-item {flex-wrap:wrap; gap:8px;}.check-date {flex-basis:100%;}.check-message {flex-basis:100%;}.check-jump {margin-top:2px;}
  .check-footnote {margin:12px 16px;font-size:11px;}
 }
+
+/* 確認欄からの編集・例外確認 */
+.check-days { padding: 0 22px; }
+.check-day { padding:18px 0; border-bottom:1px solid var(--border); }
+.check-day-header { display:flex; align-items:center; gap:12px; }
+.check-day-header > strong { font-size:17px; }
+.check-day-header > span { font-size:12px; color:#b32039; background:#fff2f3; padding:4px 9px; border-radius:20px; }
+.check-reason { font-size:15px; font-weight:700; color:#b32039; margin:12px 0 6px; }
+.check-detail,.check-edit-hint { color:var(--muted); font-size:12px; line-height:1.8; }
+.check-editor { background:#f7fafc; border:1px solid var(--border); border-radius:8px; padding:12px; margin:12px 0; }
+.check-editor summary { color:var(--primary-dark); cursor:pointer; font-size:14px; font-weight:700; }
+.check-edit-form { display:flex; align-items:end; flex-wrap:wrap; gap:10px; padding:12px 0; border-top:1px solid var(--border); }
+.check-person { align-self:center; flex:0 0 100px; font-size:14px; }
+.check-edit-form label { display:flex; flex-direction:column; gap:5px; font-size:11px; color:var(--muted); }
+.check-edit-form select { max-width:100%; font-size:13px; padding:8px; border:1px solid #b9d9e8; border-radius:6px; background:white; color:var(--text); }
+.check-weekend-fields { display:flex; gap:10px; }
+.check-edit-form [hidden] { display:none; }
+.check-save-area { display:flex; align-items:center; gap:10px; margin-left:auto; }
+.check-amount {font-size:12px; font-weight:700;}
+.check-save,.check-review-button { background:#0369a1; color:white; border:0; border-radius:6px; padding:9px 12px; font-size:12px; cursor:pointer; }
+.check-review-button { background:#137554; }
+.check-day-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.check-edit-form button:disabled,.check-review-button:disabled {opacity:.45;cursor:default;}
+.check-edit-error,.check-day-error {font-size:12px;color:#b32039; margin:0; flex-basis:100%;}
+.check-edit-error:empty,.check-day-error:empty {display:none;}
+.check-reviewed-list { margin:16px 22px; padding:12px; background:#f1faf7; border-radius:8px; }
+.check-reviewed-list > summary {font-size:14px; color:#17664d; cursor:pointer;}
+.check-reviewed .check-reason {color:#536879;}
+.check-reviewed .check-day-header > span {color:#17664d; background:#e1f3e9;}
+.activity-check:not(.has-issues) .check-count {color:#17664d; border-color:#b5dfd1;}
+@media(max-width:600px) {
+ .check-days {padding:0 16px;} .check-person {flex-basis:100%;} .check-save-area {margin-left:0; flex-basis:100%; justify-content:space-between;} .check-reviewed-list {margin:12px 16px;}
+}
