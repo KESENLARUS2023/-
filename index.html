@@ -6,7 +6,7 @@
 <title>交通費 取りまとめ | KESEN LARUS BASKETBALL CLUB</title>
 <link rel="icon" type="image/png" href="icon.png?v=20261008050916">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261008050916">
-<link rel="stylesheet" href="style.css?v=20261008050916">
+<link rel="stylesheet" href="style.css?v=20261201check1">
 </head>
 <body class="auth-locked">
 <div id="login-overlay" class="login-overlay">
@@ -123,6 +123,7 @@
         <span>合計 <strong id="list-total">¥0</strong></span>
       </div>
     </div>
+    <section id="list-activity-check" aria-live="polite"></section>
     <div class="table-wrap">
       <table class="sheet-table list-table">
         <thead>
@@ -137,6 +138,7 @@
 
   <!-- ============ 月次集計タブ ============ -->
   <section id="panel-summary" class="tab-panel">
+    <section id="summary-activity-check" aria-live="polite"></section>
     <div class="filter-bar">
       <label>対象月
         <select id="summary-month"><option value="">対象月を選択</option></select>
@@ -259,6 +261,7 @@
 
 <script src="firebase-bundle.js?v=20261008050916"></script>
 <script src="xlsx-writer.js?v=20261008050916"></script>
-<script src="app.js?v=20261008050916"></script>
+<script src="activity-check.js?v=20261201check1"></script>
+<script src="app.js?v=20261201check1"></script>
 </body>
 </html>

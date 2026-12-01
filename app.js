@@ -490,6 +490,7 @@ function renderList() {
     const months = [...new Set(records.map((r) => monthKey(r.date)))].sort().reverse();
     monthFilter = months[0] || monthKey(localDateStr());
   }
+  const issueDays = renderActivityCheck('list-activity-check', monthFilter);
   const nameFilter = document.getElementById('list-name-filter').value.trim();
 
   const filtered = records
@@ -507,6 +508,10 @@ function renderList() {
       ? `${Number(r.date.slice(5, 7))}月分（日付不明）`
       : formatListDate(r.date, !monthFilter);
     const tr = document.createElement('tr');
+    if (!isPlaceholderDate(r)) {
+      tr.dataset.activityDate = r.date;
+      if (issueDays.has(r.date)) tr.classList.add('activity-issue-row');
+    }
     tr.innerHTML = `
       <td class="col-date" data-label="日付">${escapeHtml(dateLabel)}</td>
       <td class="col-name" data-label="氏名">${escapeHtml(r.name)}</td>
@@ -581,6 +586,7 @@ function renderSummary() {
   const monthSel = document.getElementById('summary-month');
   populateMonthOptions('summary-month', monthSel.value, false);
   const month = monthSel.value;
+  renderActivityCheck('summary-activity-check', month);
 
   const filtered = records.filter((r) => monthKey(r.date) === month);
   const byName = new Map(STAFF_NAMES.map((n) => [n, 0]));

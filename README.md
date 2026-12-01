@@ -89,3 +89,6 @@ npx esbuild firebase-entry.js --bundle --format=iife --platform=browser --minify
 ## キャッシュ対策（アセットのバージョニング）
 
 `.github/workflows/version-assets.yml` により、`main` ブランチへのpushのたびにGitHub Actionsが自動的に `index.html` 内の `app.js` / `style.css` / `xlsx-writer.js` / `firebase-bundle.js` の読み込みURLへ `?v=YYYYMMDDHHMMSS`（UTC・push時刻）を付与するコミットを追加します。これにより、コード更新後にブラウザの古いキャッシュが表示され続ける問題を軽減します。GitHub Pagesの設定変更は不要です（Deploy from a branch のまま動作します）。
+
+## 入力内容の確認
+一覧と月次集計に確認欄を表示します。通常練習は月曜のメイン2人、水木金のメイン1人を確認し、土日は登録済み参加者の管内外・全半日の不一致と通常練習の登録を表示します。人数は同じ氏名を重複カウントしません。氏名による一覧の絞り込みに関係なく、対象月の全員をチェックします。記録のない日、日付不明の回数取込、平日の土日祝日活動は人数チェックの対象外です。例外日や入力途中もあるため保存は止めません。該当行への移動ボタンで一覧を確認できます。

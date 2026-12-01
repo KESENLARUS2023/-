@@ -961,3 +961,31 @@ main { max-width: 1000px; margin: 0 auto; padding: 24px; }
   .list-table .col-note { grid-area: note; font-size: 0.8rem; color: var(--muted); }
   .list-table .col-note:empty { display: none; }
 }
+
+/* 曜日・活動区分の確認 */
+.activity-check { background: #fff; border: 1px solid #b5dfd1; border-radius: 12px; margin: 18px 0 24px; overflow: hidden; }
+.activity-check.has-issues { border-color: #f2bdc3; }
+.check-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 22px 14px; background:#f1faf7; }
+.has-issues .check-heading { background:#fff2f3; }
+.check-eyebrow {font-size:12px; color:var(--muted); font-weight:600;}
+.check-heading h2 {font-size:20px; margin:5px 0 0; color:#17664d;}
+.has-issues h2 {color:#b32039;}
+.check-count {white-space:nowrap; background:#fff; border:1px solid #f2bdc3; color:#b32039; border-radius:20px; padding:6px 12px; font-size:13px; font-weight:700;}
+.check-rules {display:flex; flex-wrap:wrap; gap:8px; padding:14px 22px; border-bottom:1px solid #edf0f2;}
+.check-rules span {background:#f0f5f8; color:#466173; border-radius:5px; padding:5px 10px; font-size:12px;}
+.check-items {padding:0 22px;}
+.check-item {display:flex; gap:18px; align-items:center; padding:17px 0; border-bottom:1px solid #edf0f2;}
+.check-date {flex:0 0 88px; font-weight:700; font-size:15px;}
+.check-message {flex:1; min-width:0;}
+.check-message strong {color:#b32039; font-size:15px;}
+.check-message p {font-size:12px; line-height:1.8; color:#536879; margin:6px 0 0;}
+.check-jump {flex-shrink:0; border:1px solid #d9e9f2; background:white; color:#0369a1; padding:8px 10px; border-radius:6px; cursor:pointer; font-size:12px;}
+.check-footnote {font-size:12px; line-height:1.9; color:#607586; margin:12px 22px 16px;}
+.activity-issue-row td {background:#fff6f6 !important;}
+.activity-issue-row td:first-child {border-left:3px solid #e75469;}
+@media (max-width:600px) {
+ .check-heading {padding:16px;}.check-heading h2 {font-size:16px;}.check-count {font-size:11px;padding:5px 8px;}
+ .check-rules {padding:12px 16px;}.check-items {padding:0 16px;}
+ .check-item {flex-wrap:wrap; gap:8px;}.check-date {flex-basis:100%;}.check-message {flex-basis:100%;}.check-jump {margin-top:2px;}
+ .check-footnote {margin:12px 16px;font-size:11px;}
+}
