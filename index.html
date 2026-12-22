@@ -215,6 +215,16 @@
     <div class="stat-tiles" id="dash-tiles"></div>
 
     <div class="dash-grid">
+      <div class="chart-card full-width">
+        <div class="annual-head">
+          <h3 class="chart-title" id="dash-annual-title">支給一覧表</h3>
+          <button type="button" id="btn-annual-print" class="btn-primary">A4で印刷</button>
+        </div>
+        <div class="annual-table-wrap">
+          <table class="sheet-table annual-table" id="dash-annual-table"></table>
+        </div>
+      </div>
+
       <div class="chart-card">
         <h3 class="chart-title">月別費用推移</h3>
         <div class="chart-bars" id="dash-monthly-chart"></div>
@@ -257,6 +267,7 @@
 <div id="toast" class="toast"></div>
 <div id="receipt-print-area" class="receipt-print-area"></div>
 <div id="envelope-print-area" class="envelope-print-area"></div>
+<div id="annual-print-area" class="annual-print-area"></div>
 <div id="chart-tooltip" class="chart-tooltip"></div>
 
 <script src="firebase-bundle.js?v=20261201135353"></script>
