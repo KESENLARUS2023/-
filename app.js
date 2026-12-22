@@ -963,6 +963,7 @@ function toFullWidthLabel(label) {
 
 function renderReceiptPrintArea(month, contacts, names) {
   document.getElementById('envelope-print-area').innerHTML = '';
+  document.getElementById('annual-print-area').innerHTML = '';
   const area = document.getElementById('receipt-print-area');
   const [y, m] = month.split('-').map(Number);
 
@@ -1177,6 +1178,7 @@ function buildEnvelopeEntries(startMonth, endMonth) {
 
 function renderEnvelopePrintArea(entries, period) {
   document.getElementById('receipt-print-area').innerHTML = '';
+  document.getElementById('annual-print-area').innerHTML = '';
   const area = document.getElementById('envelope-print-area');
   area.innerHTML = entries
     .map(
@@ -1324,11 +1326,24 @@ function computeAnnualData(fiscalYear) {
   const monthlyAverage = monthsWithData === 0 ? 0 : Math.round(total / monthsWithData);
   const topStaff = staff.reduce((best, s) => (s.days > 0 && s.rate > (best?.rate ?? -1) ? s : best), null);
 
-  return { fiscalYear, monthly, total, activeDays, categories, staff, monthlyAverage, topStaff };
+  /* 対象者×月の支給額。現在の対象者以外の記録があっても、表の合計が年間合計と一致するよう行に含める */
+  const annualNames = [...new Set([...STAFF_NAMES, ...yearRecords.map((r) => r.name)])];
+  const annualRows = annualNames.map((name) => {
+    const months = Array(12).fill(0);
+    yearRecords
+      .filter((r) => r.name === name)
+      .forEach((r) => {
+        months[fiscalMonthIndex(r.date)] += Number(r.amount) || 0;
+      });
+    return { name, months, total: months.reduce((a, b) => a + b, 0) };
+  });
+
+  return { fiscalYear, monthly, total, activeDays, categories, staff, monthlyAverage, topStaff, annualRows };
 }
 
 function initDashboard() {
   document.getElementById('dash-year').addEventListener('change', renderDashboard);
+  document.getElementById('btn-annual-print').addEventListener('click', handleAnnualPrintClick);
 }
 
 function renderDashboard() {
@@ -1340,6 +1355,7 @@ function renderDashboard() {
 
   const data = computeAnnualData(Number(yearSel.value));
   renderDashTiles(data);
+  renderAnnualTable(data);
   renderMonthlyChart(data);
   renderCategoryChart(data);
   renderStaffChart(data);
@@ -1366,6 +1382,50 @@ function renderDashTiles(data) {
     </div>`
     )
     .join('');
+}
+
+/* 支給一覧表（対象者×月）。画面とA4印刷で同じ表を使う */
+function annualTableHtml(data) {
+  const cell = (n) => `<td class="num">${n === 0 ? '-' : numFmt(n)}</td>`;
+  const row = (name, months, total) =>
+    `<tr><th scope="row">${escapeHtml(name)}</th>${months.map(cell).join('')}${cell(total)}</tr>`;
+  return `
+    <thead><tr><th>氏名</th>${FISCAL_MONTH_LABELS.map((m) => `<th class="num">${m}</th>`).join('')}<th class="num">合計</th></tr></thead>
+    <tbody>${data.annualRows.map((r) => row(r.name, r.months, r.total)).join('')}</tbody>
+    <tfoot>${row('合計', data.monthly, data.total)}</tfoot>`;
+}
+
+function renderAnnualTable(data) {
+  document.getElementById('dash-annual-title').textContent = `令和${data.fiscalYear - 2018}年度 支給一覧表（円）`;
+  document.getElementById('dash-annual-table').innerHTML = annualTableHtml(data);
+}
+
+function renderAnnualPrintArea(data) {
+  document.getElementById('receipt-print-area').innerHTML = '';
+  document.getElementById('envelope-print-area').innerHTML = '';
+  const [y, m, d] = localDateStr().split('-').map(Number);
+  document.getElementById('annual-print-area').innerHTML = `
+    <div class="annual-page">
+      <div class="ap-head">
+        <div>
+          <div class="ap-club">KESEN LARUS BASKETBALL CLUB</div>
+          <h1>交通費 支給一覧表</h1>
+        </div>
+        <div class="ap-meta">${escapeHtml(fiscalYearLabel(data.fiscalYear))}<br>作成日：令和${reiwaYearOf(y)}年${m}月${d}日</div>
+      </div>
+      <div class="ap-unit">単位：円</div>
+      <table class="ap-table">${annualTableHtml(data)}</table>
+    </div>`;
+}
+
+function handleAnnualPrintClick() {
+  const data = computeAnnualData(Number(document.getElementById('dash-year').value));
+  if (data.total === 0) {
+    alert('対象年度に交通費の支給記録がありません');
+    return;
+  }
+  renderAnnualPrintArea(data);
+  printWithPageSize('297mm 210mm');
 }
 
 function showChartTooltip(evt, text) {

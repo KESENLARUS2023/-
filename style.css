@@ -1022,3 +1022,43 @@ main { max-width: 1000px; margin: 0 auto; padding: 24px; }
 @media(max-width:600px) {
  .check-days {padding:0 16px;} .check-person {flex-basis:100%;} .check-save-area {margin-left:0; flex-basis:100%; justify-content:space-between;} .check-reviewed-list {margin:12px 16px;}
 }
+
+/* ============ 支給一覧表（ダッシュボード・A4横印刷） ============ */
+.annual-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.annual-head .chart-title { margin: 0; }
+.annual-head .btn-primary { margin: 0; flex-shrink: 0; }
+.annual-table-wrap { overflow-x: auto; margin-bottom: 10px; }
+.annual-table { width: 100%; font-size: 0.85rem; }
+.annual-table th, .annual-table td { padding: 9px 7px; white-space: nowrap; }
+.annual-table tbody th, .annual-table tfoot th { text-align: left; font-weight: 400; }
+.annual-table td:last-child { font-weight: 700; }
+.annual-table tfoot th, .annual-table tfoot td { font-weight: 700; background: var(--primary-light); }
+
+.annual-print-area { display: none; }
+
+@media print {
+  .annual-print-area, .annual-print-area * { visibility: visible; }
+  .annual-print-area { display: block; position: absolute; top: 0; left: 0; width: 100%; }
+}
+
+.annual-page {
+  width: 297mm;
+  height: 209.5mm;
+  overflow: hidden;
+  padding: 17mm 14mm 0;
+  background: #fff;
+  color: #222;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif;
+}
+.ap-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 0.6mm solid #222; padding-bottom: 4mm; }
+.ap-club { font-size: 3.4mm; letter-spacing: 0.05em; }
+.ap-head h1 { margin: 1.5mm 0 0; font-size: 7.5mm; line-height: 1.2; }
+.ap-meta { text-align: right; font-size: 3.6mm; line-height: 1.7; }
+.ap-unit { text-align: right; font-size: 3.2mm; margin: 4mm 0 1.5mm; }
+.ap-table { width: 100%; border-collapse: collapse; font-size: 3.5mm; font-variant-numeric: tabular-nums; }
+.ap-table th, .ap-table td { border: 0.25mm solid #888; padding: 3.2mm 1.6mm; white-space: nowrap; font-weight: 400; }
+.ap-table .num { text-align: right; }
+.ap-table thead th { text-align: center; font-weight: 700; background: #eee; }
+.ap-table tbody th, .ap-table tfoot th { text-align: left; }
+.ap-table td:last-child, .ap-table tfoot th, .ap-table tfoot td { font-weight: 700; }
+.ap-table tfoot th, .ap-table tfoot td { border-top: 0.6mm solid #222; }
